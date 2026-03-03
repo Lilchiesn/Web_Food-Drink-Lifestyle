@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food & Drink Hub - Nơi ẩm thực kể chuyện</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/transitions.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- Fixed controls (theme + language) -->
+    <div class="fixed-controls">
+        <div class="theme-toggle">
+            <button id="theme-btn" class="theme-btn" title="Chuyển đổi chế độ sáng/tối">
+                <i class="fas fa-moon"></i>
+                <span data-lang="theme-dark">Dark Mode</span>
+            </button>
+        </div>
+        <div class="language-selector">
+            <select id="language-select">
+                <option value="vi">🇻🇳 Tiếng Việt</option>
+                <option value="en">🇺🇸 English</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-icon" style="top: 10%; left: 5%; animation-delay: 0s;">
+            <i class="fas fa-utensils"></i>
+        </div>
+        <div class="floating-icon" style="top: 20%; right: 10%; animation-delay: 1s;">
+            <i class="fas fa-glass-cheers"></i>
+        </div>
+        <div class="floating-icon" style="bottom: 30%; left: 15%; animation-delay: 2s;">
+            <i class="fas fa-lemon"></i>
+        </div>
+        <div class="floating-icon" style="bottom: 20%; right: 5%; animation-delay: 3s;">
+            <i class="fas fa-carrot"></i>
+        </div>
+        <div class="floating-icon" style="top: 50%; left: 20%; animation-delay: 4s;">
+            <i class="fas fa-blender"></i>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="navbar-top">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span data-lang="site-title">Food&Drink Hub</span>
+                    <div class="logo-subtitle" data-lang="site-subtitle">Nơi ẩm thực kể chuyện</div>
+                </div>
+                <div class="top-right">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Tìm công thức, nguyên liệu..." data-lang="search-placeholder">
+                            <button id="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="search-suggestions" id="search-suggestions"></div>
+                    </div>
+                    <div class="auth-buttons">
+                        <button id="open-login" class="btn btn-outline">
+                            <i class="fas fa-sign-in-alt"></i> <span data-lang="login">Đăng nhập</span>
+                        </button>
+                        <div id="user-info" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="navbar-menu">
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="home" data-lang="nav-home">Trang chủ</a>
+                <a href="#" class="nav-link" data-page="food" data-lang="nav-food">Món ăn</a>
+                <a href="#" class="nav-link" data-page="drink" data-lang="nav-drink">Đồ uống</a>
+                <a href="#" class="nav-link" data-page="tutorial" data-lang="nav-tutorial">Hướng dẫn</a>
+                <a href="#" class="nav-link" data-page="about" data-lang="nav-about">Về chúng tôi</a>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <h2 data-lang="login-title">Đăng nhập</h2>
+            </div>
+            <div class="modal-body">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-username" data-lang="login-username">Tên đăng nhập hoặc Email</label>
+                        <input type="text" id="login-username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password" data-lang="login-password">Mật khẩu</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <div class="form-group form-check">
+                        <input type="checkbox" id="login-remember">
+                        <label for="login-remember" data-lang="login-remember">Ghi nhớ đăng nhập</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" data-lang="login-submit">
+                        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span data-lang="auth-or">hoặc</span>
+                </div>
+                
+                <div class="auth-switch">
+                    <p data-lang="auth-no-account">Chưa có tài khoản?</p>
+                    <button class="btn btn-outline" id="show-register">
+                        <i class="fas fa-user-plus"></i> <span data-lang="auth-register">Đăng ký ngay</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <h2 data-lang="register-title">Đăng ký tài khoản</h2>
+            </div>
+            <div class="modal-body">
+                <form id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-username" data-lang="register-username">Tên đăng nhập *</label>
+                            <input type="text" id="register-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email" data-lang="register-email">Email *</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-fullname" data-lang="register-fullname">Họ và tên</label>
+                            <input type="text" id="register-fullname">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-password" data-lang="register-password">Mật khẩu *</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm" data-lang="register-confirm">Xác nhận mật khẩu *</label>
+                            <input type="password" id="register-confirm" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" data-lang="register-submit">
+                        <i class="fas fa-user-plus"></i> Đăng ký
+                    </button>
+                </form>
+                <div class="auth-divider">
+                    <span data-lang="auth-or">hoặc</span>
+                </div>
+                <div class="auth-switch">
+                    <p data-lang="auth-have-account">Đã có tài khoản?</p>
+                    <button class="btn btn-outline" id="show-login">
+                        <i class="fas fa-sign-in-alt"></i> <span data-lang="auth-login">Đăng nhập ngay</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="content">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="signature">
+                            <span class="quote-mark">"</span>
+                            <span data-lang="signature-line1">Mỗi món ăn là một câu chuyện,</span><br>
+                            <span data-lang="signature-line2">mỗi ly nước là một trải nghiệm</span>
+                            <span class="quote-mark">"</span>
+                        </h1>
+                        <p class="subtitle" data-lang="subtitle">
+                            Khám phá thế giới ẩm thực đầy màu sắc - Nơi hương vị và sức khỏe hòa quyện
+                        </p>
+                        <div class="guide-callout">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3 data-lang="guide-title">BẠN CÓ THỂ TỰ LÀM!</h3>
+                            <p data-lang="guide-text">Chúng tôi sẽ hướng dẫn bạn từng bước tạo nên những món ăn và đồ uống tuyệt vời ngay tại nhà.</p>
+                            <button class="guide-btn btn btn-primary" data-page="tutorial" data-lang="guide-button">
+                                <i class="fas fa-play-circle"></i> Bắt đầu học ngay
+                            </button>
+                        </div>
+                        <div class="category-cards">
+                            <!-- Food Card -->
+                            <div class="category-card food-card" data-target="food">
+                                <div class="card-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <h2 data-lang="food-title">FOOD</h2>
+                                <p class="card-teaser" data-lang="food-teaser">
+                                    "Bí mật đằng sau những món ăn khiến tim bạn rung động và cơ thể bạn biết ơn"
+                                </p>
+                                <button class="explore-btn btn btn-outline" data-target="food">
+                                    <span data-lang="explore-btn">Khám phá ngay</span> <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <!-- Drink Card -->
+                            <div class="category-card drink-card" data-target="drink">
+                                <div class="card-icon">
+                                    <i class="fas fa-glass-cheers"></i>
+                                </div>
+                                <h2 data-lang="drink-title">DRINK</h2>
+                                <p class="card-teaser" data-lang="drink-teaser">
+                                    "Từ ly nước ép tươi mát đến cocktail quyến rũ - Tất cả đều có câu chuyện riêng"
+                                </p>
+                                <button class="explore-btn btn btn-outline" data-target="drink">
+                                    <span data-lang="explore-btn">Khám phá ngay</span> <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Food Page -->
+        <section id="food-page" class="page">
+            <div class="container">
+                <button class="back-btn btn btn-outline" data-page="home">
+                    <i class="fas fa-arrow-left"></i> <span data-lang="back-home">Quay lại Trang chủ</span>
+                </button>
+                <div class="page-header">
+                    <h1 data-lang="food-page-title">THẾ GIỚI MÓN ĂN</h1>
+                    <p class="page-subtitle" data-lang="food-page-subtitle">Hướng dẫn chi tiết từng bước - Tự tin vào bếp</p>
+                </div>
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="delicious">
+                            <i class="fas fa-heart"></i>
+                            <span data-lang="tab-delicious">Món Ngon</span>
+                            <small data-lang="tab-delicious-desc">Những món ăn khiến tim bạn rung động</small>
+                        </button>
+                        <button class="tab-btn" data-tab="healthy">
+                            <i class="fas fa-apple-alt"></i>
+                            <span data-lang="tab-healthy">Ăn Lành</span>
+                            <small data-lang="tab-healthy-desc">Món ăn mà cơ thể bạn biết ơn</small>
+                        </button>
+                        <button class="tab-btn" data-tab="vietnamese">
+                            <i class="fas fa-flag"></i>
+                            <span data-lang="tab-vietnamese">Ăn nhanh & Đơn giản</span>
+                            <small data-lang="tab-vietnamese-desc">Hương vị quen thuộc</small>
+                        </button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="delicious-tab" class="tab-panel active">
+                            <div class="section-intro">
+                                <h2><i class="fas fa-heart"></i> <span data-lang="delicious-title">Món Ngon Tuyệt Đỉnh</span></h2>
+                                <p data-lang="delicious-intro">Những công thức đã được kiểm chứng, dễ làm và ngon không cưỡng nổi</p>
+                            </div>
+                            <div class="foods-grid" id="delicious-foods"></div>
+                        </div>
+                        <div id="healthy-tab" class="tab-panel">
+                            <div class="section-intro">
+                                <h2><i class="fas fa-apple-alt"></i> <span data-lang="healthy-title">Thực Đơn Lành Mạnh</span></h2>
+                                <p data-lang="healthy-intro">Dinh dưỡng cân bằng cho cơ thể khỏe mạnh</p>
+                            </div>
+                            <div class="foods-grid" id="healthy-foods"></div>
+                        </div>
+                        <div id="vietnamese-tab" class="tab-panel">
+                            <div class="section-intro">
+                                <h2><i class="fas fa-flag"></i> <span data-lang="vietnamese-title">Tinh Hoa Ẩm </span></h2>
+                                <p data-lang="vietnamese-intro">Hương vị đậm đà, dân dã mà tinh tế</p>
+                            </div>
+                            <div class="foods-grid" id="vietnamese-foods"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drink Page -->
+        <section id="drink-page" class="page">
+            <div class="container">
+                <button class="back-btn btn btn-outline" data-page="home">
+                    <i class="fas fa-arrow-left"></i> <span data-lang="back-home">Quay lại Trang chủ</span>
+                </button>
+                <div class="page-header">
+                    <h1 data-lang="drink-page-title">THẾ GIỚI ĐỒ UỐNG</h1>
+                    <p class="page-subtitle" data-lang="drink-page-subtitle">Từ căn bản đến nâng cao - Pha chế chuyên nghiệp tại nhà</p>
+                </div>
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="healthy-drinks">
+                            <i class="fas fa-heartbeat"></i>
+                            <span data-lang="tab-healthy-drinks">Đồ Uống Lành</span>
+                            <small data-lang="tab-healthy-desc">Năng lượng tươi mới cho cơ thể</small>
+                        </button>
+                        <button class="tab-btn" data-tab="cocktails">
+                            <i class="fas fa-cocktail"></i>
+                            <span data-lang="tab-cocktails">Cocktail & Mocktail</span>
+                            <small data-lang="tab-cocktails-desc">Nghệ thuật trong từng giọt</small>
+                        </button>
+                    </div>
+                    <div class="tab-content">
+                        <div id="healthy-drinks-tab" class="tab-panel active">
+                            <div class="drink-category">
+                                <h3><i class="fas fa-lemon"></i> <span data-lang="juice-category">Nước ép trái cây tươi</span></h3>
+                                <p class="category-desc" data-lang="juice-desc">Cung cấp vitamin tự nhiên, tươi mát - Tự làm trong 5 phút</p>
+                                <div class="drinks-grid" id="fruit-juices"></div>
+                            </div>
+                            <div class="drink-category">
+                                <h3><i class="fas fa-blender"></i> <span data-lang="smoothie-category">Smoothies & Sinh tố</span></h3>
+                                <p class="category-desc" data-lang="smoothie-desc">Kết hợp hoàn hảo dinh dưỡng và hương vị - Dễ làm</p>
+                                <div class="drinks-grid" id="smoothies"></div>
+                            </div>
+                        </div>
+                        <div id="cocktails-tab" class="tab-panel">
+                            <div class="cocktail-intro highlighted">
+                                <i class="fas fa-crown"></i>
+                                <p data-lang="cocktail-intro">Những công thức cocktail kinh điển đã làm say lòng biết bao thế hệ - Hướng dẫn từ A đến Z</p>
+                            </div>
+                            <div class="drinks-grid" id="cocktail-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutorial Page -->
+        <section id="tutorial-page" class="page">
+            <div class="container">
+                <button class="back-btn btn btn-outline" data-page="home">
+                    <i class="fas fa-arrow-left"></i> <span data-lang="back-home">Quay lại Trang chủ</span>
+                </button>
+                <div class="page-header">
+                    <h1 data-lang="tutorial-title">HƯỚNG DẪN CHI TIẾT</h1>
+                    <p class="page-subtitle" data-lang="tutorial-subtitle">Từ cơ bản đến nâng cao - Tự tin trở thành đầu bếp tại gia</p>
+                </div>
+                <div class="tutorial-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3 data-lang="step1-title">Chuẩn bị nguyên liệu</h3>
+                        <p data-lang="step1-desc">Chúng tôi sẽ liệt kê đầy đủ nguyên liệu bạn cần, kèm mẹo chọn lựa và bảo quản</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-utensils"></i>
+                        <h3 data-lang="step2-title">Từng bước thực hiện</h3>
+                        <p data-lang="step2-desc">Hình ảnh và video minh họa chi tiết từng bước, không bỏ qua bất kỳ mẹo nhỏ nào</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-check-circle"></i>
+                        <h3 data-lang="step3-title">Hoàn thiện và thưởng thức</h3>
+                        <p data-lang="step3-desc">Cách trình bày đẹp mắt, mẹo bảo quản và kết hợp để có trải nghiệm ẩm thực trọn vẹn</p>
+                    </div>
+                </div>
+                <div class="tutorial-video">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <h3 data-lang="video-title">Video hướng dẫn trực quan</h3>
+                        <p data-lang="video-desc">Xem cách chuyên gia thực hiện từng bước</p>
+                        <button class="btn btn-primary watch-btn">
+                            <i class="fas fa-play"></i> Xem video mẫu
+                        </button>
+                    </div>
+                </div>
+                <div class="tutorial-tips">
+                    <h2><i class="fas fa-lightbulb"></i> <span data-lang="tips-title">MẸO HAY CHO NGƯỜI MỚI</span></h2>
+                    <ul>
+                        <li data-lang="tip1">Đọc toàn bộ công thức trước khi bắt đầu</li>
+                        <li data-lang="tip2">Chuẩn bị sẵn tất cả nguyên liệu và dụng cụ</li>
+                        <li data-lang="tip3">Làm theo từng bước, không bỏ qua chi tiết nhỏ</li>
+                        <li data-lang="tip4">Ghi chú lại kinh nghiệm của bạn để lần sau làm tốt hơn</li>
+                        <li data-lang="tip5">Đừng ngại sáng tạo và điều chỉnh cho phù hợp khẩu vị</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about-page" class="page">
+            <div class="container">
+                <button class="back-btn btn btn-outline" data-page="home">
+                    <i class="fas fa-arrow-left"></i> <span data-lang="back-home">Quay lại Trang chủ</span>
+                </button>
+                <div class="page-header">
+                    <h1 data-lang="about-title">VỀ CHÚNG TÔI</h1>
+                    <p class="page-subtitle" data-lang="about-subtitle">Food&Drink Hub - Nơi ẩm thực kể chuyện và lan tỏa đam mê</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p data-lang="about-text1">Chào mừng bạn đến với Food&Drink Hub - không gian dành cho những người yêu ẩm thực và quan tâm đến sức khỏe.</p>
+                        <p data-lang="about-text2">Chúng tôi tin rằng ai cũng có thể trở thành đầu bếp tại chính căn bếp của mình. Không cần là chuyên gia, chỉ cần có đam mê và được hướng dẫn đúng cách.</p>
+                        <p data-lang="about-text3">Mỗi công thức tại đây đều được kiểm chứng, hướng dẫn chi tiết từng bước và đảm bảo thành công ngay từ lần đầu thử nghiệm.</p>
+                        <div class="mission-statement">
+                            <h3><i class="fas fa-bullseye"></i> Sứ mệnh của chúng tôi</h3>
+                            <p>Giúp mọi người có thể tự tin tạo ra những món ăn và đồ uống ngon, lành mạnh ngay tại nhà.</p>
+                        </div>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-book"></i>
+                            <h3>50+</h3>
+                            <p>Công thức</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>1000+</h3>
+                            <p>Người dùng</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <h3>4.8</h3>
+                            <p>Đánh giá</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        <h3 data-lang="site-title">Food&Drink Hub</h3>
+                    </div>
+                    <p class="footer-tagline" data-lang="site-subtitle">Nơi ẩm thực kể chuyện</p>
+                    <p class="footer-mission" data-lang="footer-mission">Hướng dẫn bạn từng bước tạo nên những món ăn và đồ uống tuyệt vời</p>
+                </div>
+                <div class="footer-links">
+                    <h4 data-lang="footer-links">Liên kết</h4>
+                    <a href="pages/privacy.html" data-lang="privacy">Chính sách bảo mật</a>
+                    <a href="pages/terms.html" data-lang="terms">Điều khoản sử dụng</a>
+                    <a href="#" data-page="about" data-lang="nav-about">Về chúng tôi</a>
+                    <a href="mailto:contact@fooddrinkhub.com" data-lang="contact">Liên hệ hợp tác</a>
+                </div>
+                <div class="footer-social">
+                    <h4 data-lang="footer-social">Kết nối với chúng tôi</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/Trungchien.206" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/_trgchiesn/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@lilchiesn" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> contact@fooddrinkhub.com</p>
+                        <p><i class="fas fa-phone"></i> +84 123 456 789</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Food&Drink Hub.</p>
+                <p class="footer-note">Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-button" id="chatbot-button">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="chatbot-box" id="chatbot-box">
+            <div class="chatbot-header">
+                <h3>Trợ lý ẩm thực AI</h3>
+                <button id="chatbot-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        Xin chào! Tôi là trợ lý ảo của Food&Drink Hub. Bạn cần tư vấn gì về món ăn, đồ uống hay công thức?
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Nhập câu hỏi...">
+                <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" title="Lên đầu trang">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/dark-mode.js"></script>
+
+    <!-- Inline script for essential functions -->
+    <script>
+        (function() {
+            // Dark mode toggle
+            const themeBtn = document.getElementById('theme-btn');
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                updateThemeButton(true);
+            } else {
+                updateThemeButton(false);
+            }
+
+            function updateThemeButton(isDark) {
+                if (!themeBtn) return;
+                const icon = themeBtn.querySelector('i');
+                const span = themeBtn.querySelector('span');
+                if (isDark) {
+                    icon.className = 'fas fa-sun';
+                    span.textContent = 'Light Mode';
+                } else {
+                    icon.className = 'fas fa-moon';
+                    span.textContent = 'Dark Mode';
+                }
+            }
+
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function() {
+                    const isDark = document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    updateThemeButton(isDark);
+                });
+            }
+
+            // Back to top button
+            const backToTop = document.getElementById('back-to-top');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+            });
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Login protection (chỉ home được phép khi chưa đăng nhập)
+            const loginModal = document.getElementById('login-modal');
+            function isLoggedIn() {
+                return !!(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser'));
+            }
+            function showLoginModal() {
+                if (loginModal) loginModal.style.display = 'flex';
+            }
+
+            // Đóng modal khi click vào nút X hoặc bên ngoài
+            const modalClose = document.querySelectorAll('.modal-close');
+            modalClose.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+
+            // Chuyển đổi giữa login và register modal
+            const showRegisterBtn = document.getElementById('show-register');
+            const showLoginBtn = document.getElementById('show-login');
+            const registerModal = document.getElementById('register-modal');
+            if (showRegisterBtn) {
+                showRegisterBtn.addEventListener('click', function() {
+                    loginModal.style.display = 'none';
+                    registerModal.style.display = 'flex';
+                });
+            }
+            if (showLoginBtn) {
+                showLoginBtn.addEventListener('click', function() {
+                    registerModal.style.display = 'none';
+                    loginModal.style.display = 'flex';
+                });
+            }
+
+            // Bảo vệ các link và nút (chỉ home khi chưa đăng nhập)
+            const protectedElements = document.querySelectorAll(
+                '[data-page]:not([data-page="home"]), [data-target], .guide-btn[data-page="tutorial"]'
+            );
+            protectedElements.forEach(el => {
+                el.addEventListener('click', function(e) {
+                    if (!isLoggedIn()) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        showLoginModal();
+                    }
+                });
+            });
+
+            // Xử lý hash khi tải trang
+            if (window.location.hash && !isLoggedIn()) {
+                const hash = window.location.hash.substring(1);
+                if (hash !== 'home-page') {
+                    window.location.hash = '#home-page';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
